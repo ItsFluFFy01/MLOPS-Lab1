@@ -13,7 +13,7 @@ def sigmoid(x: np.ndarray) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-x))
 
 
-
+# Dataset de generation des donnes client churn
 def generate_churn_dataset(n: int, seed: int = 42) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
 
