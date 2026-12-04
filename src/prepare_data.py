@@ -115,11 +115,13 @@ def compute_numeric_stats(
 # Points d'entrée script
 
 def main() -> None:
+    print("[INFO] Préparation des données en cours")
     if not RAW_PATH.exists():
         raise FileNotFoundError(
             f"Fichier brut introuvable : {RAW_PATH}. "
             "Exécutez d'abord le script de génération."
         )
+    
 
 
     # Preserve the region code "NA".
