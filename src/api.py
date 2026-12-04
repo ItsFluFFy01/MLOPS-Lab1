@@ -138,6 +138,21 @@ def health() -> dict[str, Any]:
 @app.post("/predict")
 def predict(req: PredictRequest) -> dict[str, Any]:
     request_id = (req.request_id or "").strip() or str(uuid.uuid4())
+    # Validation des champs categoriel
+    plan_type = req.plan_type.strip().lower()
+    region = req.region.strip().upper()
+
+    if plan_type not in {"basic", "premium"}:
+        raise HTTPException(
+            status_code=422,
+            detail="plan_type doit etre 'basic' ou 'premium'."
+        )
+
+    if region not in {"NA", "EU", "AF", "AS"}:
+        raise HTTPException(
+            status_code=422,
+            detail="region doit être NA, EU, AF ou AS."
+        )
     try:
         model_name, model = load_model_if_needed()
     except Exception as exc:
@@ -149,8 +164,9 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         "tenure_months": req.tenure_months,
         "num_complaints": req.num_complaints,
         "avg_session_minutes": req.avg_session_minutes,
-        "plan_type": req.plan_type.strip().lower(),
-        "region": req.region.strip().upper(),
+        "plan_type": plan_type,
+        "region": region,
+        
     }
 
 
