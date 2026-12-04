@@ -48,7 +48,7 @@ LOG_PATH: Final[Path] = ROOT / "logs" / "predictions.log"
 
 
 
-def main(last_n: int = 200, z_threshold: float = 2.5) -> None:
+def main(last_n: int = 200, z_threshold: float = 3) -> None:
     # Vérification de l'existence des fichiers nécessaires
     if not TRAIN_STATS_PATH.exists():
         raise FileNotFoundError(
@@ -139,8 +139,9 @@ def main(last_n: int = 200, z_threshold: float = 2.5) -> None:
         if z >= z_threshold:
             alerts += 1
             print(
-                f"  ALERTE: drift probable sur {stat_key} "
-                f"(z >= {z_threshold})"
+                f"  [WARNING] Changement significatif détecté "
+                f"pour la variable {stat_key}. "
+                f"Score Z : {z:.3f} (seuil : {z_threshold})"
             )
 
 
