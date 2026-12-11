@@ -19,3 +19,12 @@ Activer l'environnement virtuel :
 
 ## Déploiement
 Vérifier les dépendances et les fichiers de configuration avant de lancer les scripts du projet.
+
+## CI/CD Pipeline
+
+This project uses GitHub Actions to automate:
+- Continuous Integration (CI)
+- Model validation
+- Continuous Deployment (CD)
+
+The pipeline follows a GitFlow branching strategy.
